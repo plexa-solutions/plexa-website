@@ -135,6 +135,14 @@ section{padding:90px 0;position:relative;}
 .svc-card:hover{background:var(--panel);}
 .svc-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:18px;}
 .svc-card h3{font-size:20px;margin-bottom:11px;}
+.svc-link{display:inline-block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.02em;border-bottom:1px solid transparent;transition:border-color .2s;}
+.svc-link:hover{border-bottom-color:var(--accent);}
+.svc-card p b{color:var(--ink);font-weight:600;}
+.run-note{margin-top:28px;display:flex;align-items:center;gap:22px;padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--accent-2);border-radius:14px;background:rgba(78,164,232,.05);}
+.run-badge{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1px;color:var(--accent-2);white-space:nowrap;}
+.run-text{font-size:14.5px;color:var(--ink-soft);line-height:1.55;}
+.run-text b{color:var(--ink);font-weight:600;}
+@media(max-width:700px){.run-note{flex-direction:column;align-items:flex-start;gap:8px;}}
 .svc-card p{font-size:14.5px;color:var(--ink-soft);}
 .svc-card.flag::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
 .svc-card.flag .svc-num{color:var(--gold);}
@@ -622,9 +630,14 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
           <li>Live results dashboard tracking each workflow</li>
           <li>Results ledger comparing actuals to the original business case</li>
           <li>Your team trained and running independently</li>
-          <li>Ongoing support available, but you're not locked in</li>
+          <li>Optional Run &amp; support retainer, with no lock-in</li>
         </ul>
       </div>
+    </div>
+
+    <div class="run-note">
+      <div class="run-badge">AFTER GO-LIVE · RUN</div>
+      <div class="run-text"><b>…and we can keep it running for you.</b> An optional Run &amp; support retainer covers 24/7 monitoring, fixes and continuous improvement once your systems are live. Use it for as long as it helps, then take it in-house whenever you're ready.</div>
     </div>
 
     <div style="text-align:center;margin-top:40px;">
@@ -644,11 +657,11 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
     </div>
     <div class="svc-grid">
       <div class="svc-card"><div class="svc-num">01</div><h3>AI &amp; GenAI Solutions</h3><p>From AI experiments to AI in production. Enterprise assistants, document and claims automation, AI-driven workflows — we help you move beyond POCs to systems that actually run.</p></div>
-      <div class="svc-card"><div class="svc-num">02</div><h3>Software &amp; Product Engineering</h3><p>Full-stack builds, platforms, portals and system integration — cloud-native from day one.</p></div>
+      <div class="svc-card"><div class="svc-num">02</div><h3>Software &amp; Product Engineering</h3><p>From UX and product design through to full-stack builds, platforms, portals and system integration — cloud-native from day one.</p></div>
       <div class="svc-card"><div class="svc-num">03</div><h3>Data &amp; Analytics</h3><p>Modern data platforms, pipelines, dashboards and predictive analytics on a trusted foundation.</p></div>
-      <div class="svc-card"><div class="svc-num">04</div><h3>Cloud &amp; Cybersecurity</h3><p>Migration, managed SOC, DevSecOps and security engineering — resilient, well-governed cloud.</p></div>
+      <div class="svc-card"><div class="svc-num">04</div><h3>Cloud &amp; Cybersecurity</h3><p>Migration, managed SOC, DevSecOps and security engineering — resilient, well-governed cloud.</p><a class="svc-link" href="/penetration-testing.html">Need independent testing? See penetration testing →</a></div>
       <div class="svc-card flag"><div class="svc-num">05</div><h3>AI-Driven Development Lifecycle</h3><p>We weave AI through the whole build — AI-assisted coding, automated testing, code review and documentation — and enable your teams to work the same way. <span class="flag-tag">AIDLC — our differentiator</span></p></div>
-      <div class="svc-card"><div class="svc-num">06</div><h3>Flexible Engagement</h3><p>Fixed-bid projects, embedded dedicated pods, or staff augmentation — scaled to what the work actually needs.</p></div>
+      <div class="svc-card"><div class="svc-num">06</div><h3>Flexible Engagement</h3><p>Three ways to work with us: <b>on-demand</b> when you need extra hands, a <b>dedicated team</b> working only on your roadmap, or <b>fully managed</b> delivery where we own the outcome.</p></div>
     </div>
   </div>
 </section>
@@ -1060,6 +1073,7 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
         <a href="#why">Why Plexa</a>
         <a href="#faq">FAQ</a>
         <a href="/blog.html">Blog</a>
+        <a href="/penetration-testing.html">Security testing</a>
         <a href="https://ledger.plexasolutions.ie" target="_blank" rel="noopener">Plexa Ledger</a>
         <a href="https://www.linkedin.com/company/plexasolutions/about" target="_blank" rel="noopener">LinkedIn</a>
         <a href="/privacy.html">Privacy</a>

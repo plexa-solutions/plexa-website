@@ -409,7 +409,7 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
   <div class="wrap hero-in">
     <div class="tagline"><span class="dot"></span>PLEXA GUARDRAILS · EARLY ACCESS</div>
     <h1>Let AI agents act, <span class="serif-em">within your rules.</span></h1>
-    <p>Plexa Guardrails is a governance layer that sits on top of your AI agents. You decide what each agent may do, people approve the sensitive actions, and every step is recorded as evidence your auditors can use.</p>
+    <p>Plexa Guardrails is the control point for your AI agents. Every model and tool call passes through it inside your own cloud, so you can see what your agents do, limit what they can do, and prove it to an auditor.</p>
     <div class="hero-actions">
       <a href="mailto:hello@plexasolutions.ie?subject=Plexa%20Guardrails%20demo" class="btn-primary">Request a demo</a>
       <a href="#how-it-works" class="btn-ghost">See how it works</a>
@@ -417,7 +417,7 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
     <div class="hero-meta">
       <div><b>Your rules, per agent</b><span>Policies configured for your business</span></div>
       <div><b>People stay in charge</b><span>Approval gates for sensitive actions</span></div>
-      <div><b>Evidence, not promises</b><span>A full audit trail of every action</span></div>
+      <div><b>Evidence, not promises</b><span>Signed records an auditor can verify</span></div>
     </div>
   </div>
 </header>
@@ -432,7 +432,7 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
     <div class="gr-prose">
       <p>Agents now read documents, query systems, send messages and trigger workflows. That's where the value is, and it's also where the risk is.</p>
       <p>When something goes wrong, the questions are always the same: what was the agent allowed to do, who approved it, and can you prove it? In regulated industries, "we trust the model" isn't an answer an auditor will accept.</p>
-      <p>Plexa Guardrails gives you a clear answer to all three, without rebuilding the agents you already have.</p>
+      <p>Plexa Guardrails gives you a clear answer to all three. For agents using supported model and tool APIs, getting started means pointing them at Guardrails, not rebuilding them.</p>
     </div>
   </div>
 </section>
@@ -442,16 +442,16 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-tag">what it does</div>
-      <h2>Control, oversight and proof, in one layer.</h2>
-      <p>Guardrails sits between your agents and the systems they touch, so every action passes through your rules first.</p>
+      <h2>Control, visibility and proof, in one layer.</h2>
+      <p>Guardrails sits between your agents and the models and tools they use, so every call passes through your rules first.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc-card"><div class="svc-num">01</div><h3>Policies per agent</h3><p>Define what each agent can and can't do: which tools it may use, which data it may see, and which actions are off limits.</p></div>
-      <div class="svc-card"><div class="svc-num">02</div><h3>Human approval gates</h3><p>Sensitive actions pause for a person to approve or reject, so the high-stakes decisions always have a named owner.</p></div>
-      <div class="svc-card"><div class="svc-num">03</div><h3>Admin console</h3><p>See what every agent is doing, what it was allowed to do and what was blocked, from one control plane.</p></div>
-      <div class="svc-card"><div class="svc-num">04</div><h3>Audit-ready evidence</h3><p>Export a readable PDF evidence pack, a signed raw record, or a feed into your governance, risk and compliance tools.</p></div>
-      <div class="svc-card"><div class="svc-num">05</div><h3>Works with your agents</h3><p>Plugs in on top of the agents you already run, rather than replacing them or locking you into one AI provider.</p></div>
-      <div class="svc-card"><div class="svc-num">06</div><h3>Policy packs</h3><p>Start from ready-made policy packs for regulated work, then tailor them to your own processes and risk appetite.</p></div>
+      <div class="svc-card"><div class="svc-num">01</div><h3>Policies per agent</h3><p>Decide which models and tools each agent may use, with rate limits and budgets. Unlisted tools stay hidden, and a kill switch stops one agent, one tool or everything within a second.</p></div>
+      <div class="svc-card"><div class="svc-num">02</div><h3>Human approval gates</h3><p>Risky actions are held for a named person to approve, bound to the exact action requested, so high-stakes decisions always have an owner.</p></div>
+      <div class="svc-card"><div class="svc-num">03</div><h3>Agent control centre</h3><p>See every agent action, why it was allowed, who approved it, and what it cost by agent, team and model. Events can also flow to your SIEM.</p></div>
+      <div class="svc-card"><div class="svc-num">04</div><h3>Audit-ready evidence</h3><p>A tamper-evident audit trail, signed evidence packs that auditors can verify offline, and an OSCAL export of your control mapping for compliance tools.</p></div>
+      <div class="svc-card"><div class="svc-num">05</div><h3>Data protection</h3><p>Personal data and secrets are detected and masked before they reach a model, and prompt-injection checks screen prompts and tool results.</p></div>
+      <div class="svc-card"><div class="svc-num">06</div><h3>Works with your agents and providers</h3><p>Supports the OpenAI and Anthropic API formats, providers including Amazon Bedrock and Azure OpenAI, and MCP tools. You keep your own model contracts.</p></div>
     </div>
   </div>
 </section>
@@ -464,8 +464,8 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
       <h2>Connect. Set the rules. Watch, approve, prove.</h2>
     </div>
     <div class="pt-steps gr-steps">
-      <div class="pt-step"><div class="pt-n">01</div><h3>Connect your agents</h3><p>We connect Guardrails to your existing agents and the systems they use, inside your environment.</p></div>
-      <div class="pt-step"><div class="pt-n">02</div><h3>Set your rules</h3><p>Together we turn your policies and approval paths into rules each agent must follow.</p></div>
+      <div class="pt-step"><div class="pt-n">01</div><h3>Connect your agents</h3><p>We install Guardrails in your cloud and point your agents' model and tool calls at it, by changing endpoints and credentials.</p></div>
+      <div class="pt-step"><div class="pt-n">02</div><h3>Set your rules</h3><p>Together we turn your policies and approval paths into rules, starting from sector packs and tested against your own recorded traffic before they go live.</p></div>
       <div class="pt-step"><div class="pt-n">03</div><h3>Watch, approve, prove</h3><p>Your team oversees agents from the console, approves sensitive actions, and exports evidence whenever it's needed.</p></div>
     </div>
   </div>
@@ -483,12 +483,12 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
       <div class="gr-ed">
         <div class="gr-ed-tag">IN YOUR CLOUD</div>
         <h3>Fully in your environment</h3>
-        <p>Everything runs inside your own cloud account. Nothing leaves your environment. Built for the strictest security and data-residency requirements.</p>
+        <p>Guardrails runs entirely inside your own AWS or Azure account. Content goes only to the model providers and tools you configure and approve. Built for the strictest security requirements.</p>
       </div>
       <div class="gr-ed">
         <div class="gr-ed-tag alt">HOSTED CONSOLE</div>
-        <h3>Plexa-hosted console, your content in your tenant</h3>
-        <p>We host the admin console, while your prompts, data and agent content stay in your own environment. Faster to start, with less to run yourself.</p>
+        <h3>Plexa-hosted console, your content in your installation</h3>
+        <p>Your installation sends only metadata to a console hosted by Plexa, while prompts, data and agent content stay in your own environment. Policy changes are still approved and signed inside your installation.</p>
       </div>
     </div>
   </div>
@@ -500,7 +500,7 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
     <div>
       <div class="sec-tag">who it's for</div>
       <h2 class="pt-h2">Built for regulated industries.</h2>
-      <p class="pt-lede">Designed first for pharma and life sciences, and suited to any business where AI decisions need to be explained, approved and evidenced.</p>
+      <p class="pt-lede">Designed first for pharma, life sciences and financial services. Regulated customers get a validation package (IQ/OQ), electronic signatures on policy decisions, policy changes that need two people, and an AI system register aligned to the EU AI Act.</p>
       <div class="pt-chips" style="margin-top:26px;">
         <span>Pharma &amp; life sciences</span><span>Financial services</span><span>Insurance</span><span>Healthcare &amp; medtech</span>
       </div>
@@ -520,11 +520,11 @@ footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
       <h2>Plexa Guardrails, answered.</h2>
     </div>
     <div class="faq-list">
-      <details class="faq-item"><summary>Is Plexa Guardrails available now?</summary><div class="faq-body"><p>We're working with a small number of early-access customers, so each deployment gets close support from our team. Request a demo and we'll talk you through it and what an early-access deployment involves.</p></div></details>
-      <details class="faq-item"><summary>Do we have to rebuild our existing agents?</summary><div class="faq-body"><p>No. Guardrails is designed to sit on top of the agents you already run. The setup effort depends on how your agents are built and which systems they connect to, and we scope that with you up front.</p></div></details>
-      <details class="faq-item"><summary>Where does our data go?</summary><div class="faq-body"><p>You choose. In the fully in-your-cloud option, everything stays in your environment. With the hosted console, the console is run by Plexa while your content stays in your own environment.</p></div></details>
+      <details class="faq-item"><summary>Is Plexa Guardrails available now?</summary><div class="faq-body"><p>Guardrails is in early access. We start with a 90-day pilot on one agent use case, with close support from our team, and agree success criteria with you up front. Request a demo and we'll talk you through what a pilot involves.</p></div></details>
+      <details class="faq-item"><summary>Do we have to rebuild our existing agents?</summary><div class="faq-body"><p>No. For agents using supported model and tool APIs, adoption starts with changing endpoints and credentials. Compatibility with your particular frameworks is confirmed during the pilot.</p></div></details>
+      <details class="faq-item"><summary>Where does our data go?</summary><div class="faq-body"><p>Guardrails runs in your own cloud account, and content goes only to the model providers and tools you configure. With the hosted console option, only metadata leaves your installation.</p></div></details>
       <details class="faq-item"><summary>Do we need a Plexa consulting engagement to use it?</summary><div class="faq-body"><p>No. Guardrails can be deployed on its own, with our team handling setup and training. It also fits naturally into a wider Plexa engagement if you're taking AI into production more broadly.</p></div></details>
-      <details class="faq-item"><summary>How is it priced?</summary><div class="faq-body"><p>Pricing depends on how many agents and environments you run and which deployment option suits you. We'll give you a clear proposal after a short scoping conversation.</p></div></details>
+      <details class="faq-item"><summary>How is it priced?</summary><div class="faq-body"><p>We start with a fixed-price pilot, followed by an annual subscription sized to your agents and environments. We add no markup on model tokens, because you keep your own provider contracts.</p></div></details>
     </div>
   </div>
 </section>

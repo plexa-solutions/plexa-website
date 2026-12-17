@@ -1,0 +1,3 @@
+# guardrails.plexasolutions.ie shows the Guardrails page until the product app has its own home there.
+# Requires guardrails.plexasolutions.ie to be added as a domain alias on this Netlify site.
+https://guardrails.plexasolutions.ie/   /guardrails.html   200!

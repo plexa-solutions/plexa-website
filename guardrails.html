@@ -4,24 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Plexa Guardrails — Governance for AI agents | Plexa Solutions</title>
-<meta name="description" content="Plexa Guardrails is a governance layer for AI agents: per-agent policies, human approval gates, an admin console and audit-ready evidence. Runs in your own cloud. Built by Plexa Solutions.">
+<title>Plexa Guardrails - Governance for AI agents | Plexa Solutions</title>
+<meta name="description" content="Plexa Guardrails is a policy enforcement layer for AI agents in production. Every call is checked, every decision is auditable, every risk is controlled. Runs in your own cloud. Built by Plexa Solutions.">
 <meta name="author" content="Plexa Solutions Limited">
-<link rel="canonical" href="https://plexasolutions.ie/guardrails.html">
+<link rel="canonical" href="https://guardrails.plexasolutions.ie">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://plexasolutions.ie/guardrails.html">
+<meta property="og:url" content="https://guardrails.plexasolutions.ie">
 <meta property="og:site_name" content="Plexa Solutions">
-<meta property="og:title" content="Plexa Guardrails — Governance for AI agents">
-<meta property="og:description" content="Plexa Guardrails is a governance layer for AI agents: per-agent policies, human approval gates, an admin console and audit-ready evidence. Runs in your own cloud. Built by Plexa Solutions.">
+<meta property="og:title" content="Plexa Guardrails - Governance for AI agents">
+<meta property="og:description" content="Plexa Guardrails is a policy enforcement layer for AI agents in production. Every call is checked, every decision is auditable, every risk is controlled. Runs in your own cloud.">
 <meta property="og:image" content="https://plexasolutions.ie/og_image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IE">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Plexa Guardrails — Governance for AI agents">
-<meta name="twitter:description" content="Plexa Guardrails is a governance layer for AI agents: per-agent policies, human approval gates, an admin console and audit-ready evidence. Runs in your own cloud. Built by Plexa Solutions.">
+<meta name="twitter:title" content="Plexa Guardrails - Governance for AI agents">
+<meta name="twitter:description" content="Plexa Guardrails is a policy enforcement layer for AI agents in production. Every call is checked, every decision is auditable, every risk is controlled.">
 <meta name="twitter:image" content="https://plexasolutions.ie/og_image.png">
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -30,625 +30,352 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Plexa Solutions",
-  "legalName": "Plexa Solutions Limited",
-  "url": "https://plexasolutions.ie",
-  "logo": "https://plexasolutions.ie/og_image.png",
-  "description": "Senior European engineering partners helping ambitious companies in fintech, pharma and medtech modernise their software, cloud and data, with AI built into the work.",
-  "foundingDate": "2026",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Greystones",
-    "addressRegion": "Co. Wicklow",
-    "addressCountry": "IE"
-  },
-  "areaServed": ["IE", "GB", "SE", "DE", "AT", "CH", "NL", "DK", "NO", "FI"],
-  "sameAs": ["https://www.linkedin.com/company/plexasolutions"],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "hello@plexasolutions.ie",
-    "contactType": "Sales"
+  "@type": "SoftwareApplication",
+  "name": "Plexa Guardrails",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Kubernetes",
+  "description": "Policy enforcement layer for AI agents in production: data redaction, prompt injection defence, human-in-the-loop approval and tamper-evident audit.",
+  "url": "https://guardrails.plexasolutions.ie",
+  "author": {
+    "@type": "Organization",
+    "name": "Plexa Solutions",
+    "legalName": "Plexa Solutions Limited",
+    "url": "https://plexasolutions.ie",
+    "logo": "https://plexasolutions.ie/og_image.png",
+    "foundingDate": "2026",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Greystones",
+      "addressRegion": "Co. Wicklow",
+      "addressCountry": "IE"
+    },
+    "areaServed": ["IE", "GB", "SE", "DE", "AT", "CH", "NL", "DK", "NO", "FI"],
+    "sameAs": ["https://www.linkedin.com/company/plexasolutions"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "guardrails@plexasolutions.ie",
+      "contactType": "Sales"
+    }
   }
 }
 </script>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
-
-:root{
-  --bg:#0b1119;
-  --bg-2:#0f1722;
-  --panel:#141d2b;
-  --ink:#eef3f8;
-  --ink-soft:#a7b4c4;
-  --muted:#6b7a8d;
-  --line:rgba(255,255,255,.09);
-  --accent:#3dd9b0;
-  --accent-2:#4ea4e8;
-  --gold:#e0a33a;
+:root {
+  --bg: #fafbfc; --fg: #1b1f23; --fg-muted: #57606a;
+  --surface: #ffffff; --surface-raised: #f0f3f6;
+  --accent: #0d4f47; --accent-mid: #17806f; --accent-light: #e8f5f2; --accent-glow: #1a9680;
+  --nav-bg: #0d1b1e; --nav-fg: #f0f6f5; --border: #d1d9de;
+  --shield-stroke: #0d4f47; --shield-fill: #e8f5f2;
+  --code-bg: #0d1b1e; --code-fg: #c0d4cf; --code-accent: #6ee7b7; --code-muted: #516e68;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gap-section: 128px; --radius: 8px; --max-w: 1080px;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
-h1,h2,h3{font-weight:600;letter-spacing:-.5px;line-height:1.06;}
-.serif{font-family:'Spectral',serif;font-weight:400;}
-.serif-em{font-family:'Spectral',serif;font-style:italic;font-weight:400;color:var(--accent);}
-a{color:inherit;text-decoration:none;}
-.mono{font-family:'JetBrains Mono',monospace;}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1214; --fg: #e4eceb; --fg-muted: #8d9fa0;
+    --surface: #131e21; --surface-raised: #1a292c;
+    --accent: #48b8a4; --accent-mid: #3da894; --accent-light: #122b27; --accent-glow: #5fd4be;
+    --nav-bg: #070f11; --nav-fg: #e4eceb; --border: #263538;
+    --shield-stroke: #48b8a4; --shield-fill: #122b27;
+    --code-bg: #070f11; --code-fg: #c0d4cf; --code-accent: #6ee7b7; --code-muted: #3e5d57;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.65; margin: 0; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
 
-/* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(11,17,25,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px;}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
-.brand-logo{height:36px;width:auto;display:block;}
-footer .brand-logo{height:42px;}
-.nav-links{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500;}
-.nav-links a{color:var(--ink-soft);transition:color .2s;}
-.nav-links a:hover{color:var(--accent);}
-.nav-cta{border:1px solid var(--accent);color:var(--accent);padding:9px 20px;border-radius:6px;font-size:13.5px;font-weight:600;transition:all .2s;}
-.nav-cta:hover{background:var(--accent);color:var(--bg);}
-@media(max-width:820px){.nav-links a:not(.nav-cta){display:none;}}
+.nav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; height: 56px; }
+.nav-brand { display: flex; align-items: center; gap: 10px; color: var(--nav-fg); font-family: var(--font-body); font-weight: 600; font-size: 15px; letter-spacing: 0.01em; text-decoration: none; }
+.nav-brand svg { flex-shrink: 0; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; transition: color 0.15s; }
+.nav-links a:hover { color: var(--nav-fg); text-decoration: none; }
+.nav-cta { background: var(--accent-mid) !important; color: #fff !important; padding: 7px 20px; border-radius: 6px; font-weight: 600; font-size: 13px; }
+.nav-cta:hover { background: var(--accent-glow) !important; }
+@media (max-width: 700px) { .nav-links a:not(.nav-cta) { display: none; } }
 
-/* HERO */
-.hero{padding:110px 0 96px;position:relative;overflow:hidden;}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 80% 60% at 70% 0%,#000 30%,transparent 75%);opacity:.6;}
-.hero::after{content:"";position:absolute;top:-100px;right:6%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(61,217,176,.16),transparent 70%);filter:blur(20px);}
-.hero-in{position:relative;z-index:2;}
-.tagline{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:1px;color:var(--accent);border:1px solid var(--line);background:var(--panel);padding:7px 15px;border-radius:30px;margin-bottom:30px;}
-.tagline .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);}
-.hero h1{font-size:66px;max-width:14ch;margin-bottom:28px;}
-.hero p{font-size:18.5px;color:var(--ink-soft);max-width:58ch;margin-bottom:38px;}
-.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
-.btn-primary{background:var(--accent);color:var(--bg);padding:15px 30px;border-radius:8px;font-weight:600;font-size:15px;transition:all .2s;}
-.btn-primary:hover{box-shadow:0 0 30px rgba(61,217,176,.5);transform:translateY(-2px);}
-.btn-ghost{color:var(--ink);font-weight:500;font-size:15px;padding:15px 22px;border:1px solid var(--line);border-radius:8px;transition:all .2s;}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-.hero-meta{display:flex;gap:0;margin-top:60px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);}
-.hero-meta div{flex:1;padding:20px 24px;border-right:1px solid var(--line);}
-.hero-meta div:last-child{border-right:none;}
-.hero-meta b{display:block;font-size:16px;color:var(--ink);margin-bottom:3px;}
-.hero-meta span{font-size:13px;color:var(--muted);}
-@media(max-width:760px){.hero h1{font-size:44px;}.hero-meta{flex-direction:column;}.hero-meta div{border-right:none;border-bottom:1px solid var(--line);}}
+section { max-width: var(--max-w); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.section-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 
-/* RESULTS BAR */
-.results-bar{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;}
-.results-inner{display:flex;overflow-x:auto;scrollbar-width:none;}
-.results-inner::-webkit-scrollbar{display:none;}
-.result-item{flex:0 0 auto;padding:22px 36px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:200px;}
-.result-item:last-child{border-right:none;}
-.result-num{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:500;color:var(--accent);line-height:1;}
-.result-label{font-size:12.5px;color:var(--muted);}
+.hero { padding: 96px 24px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding: 64px 24px 48px; gap: 40px; } }
+.hero-text h1 { font-family: var(--font-display); font-size: clamp(32px, 4.5vw, 52px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 20px; font-optical-sizing: auto; }
+.hero-text h1 em { font-style: italic; color: var(--accent); font-weight: 600; }
+.hero-sub { font-size: 17px; color: var(--fg-muted); line-height: 1.65; margin: 0 0 32px; max-width: 460px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 6px; font-family: var(--font-body); font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.15s; cursor: pointer; border: none; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-glow); text-decoration: none; }
+.btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--surface-raised); text-decoration: none; }
 
-/* SECTIONS */
-section{padding:90px 0;position:relative;}
-.sec-head{margin-bottom:54px;}
-.sec-tag{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:1px;color:var(--accent);margin-bottom:16px;}
-.sec-tag::before{content:"// ";opacity:.6;}
-.sec-head h2{font-size:44px;max-width:20ch;margin-bottom:16px;}
-.sec-head p{font-size:17px;color:var(--ink-soft);max-width:62ch;}
+.hero-visual { background: var(--code-bg); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+.hero-visual-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.hero-visual-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hero-visual-dot:nth-child(1) { background: #ff5f57; }
+.hero-visual-dot:nth-child(2) { background: #febc2e; }
+.hero-visual-dot:nth-child(3) { background: #28c840; }
+.hero-visual-title { margin-left: 10px; font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.35); }
+.hero-visual-body { padding: 18px 20px 22px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.8; color: var(--code-fg); overflow-x: auto; min-width: 0; }
+.cm { color: var(--code-muted); } .kw { color: var(--code-accent); } .st { color: #f9a8d4; } .rs { color: #fbbf24; }
 
-/* SERVICES */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
-.svc-card{background:var(--bg);padding:34px 30px;transition:background .25s;position:relative;}
-.svc-card:hover{background:var(--panel);}
-.svc-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:18px;}
-.svc-card h3{font-size:20px;margin-bottom:11px;}
-.svc-card p{font-size:14.5px;color:var(--ink-soft);}
-.svc-card.flag::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
-.svc-card.flag .svc-num{color:var(--gold);}
-.flag-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.5px;color:var(--gold);margin-top:14px;}
-@media(max-width:860px){.svc-grid{grid-template-columns:1fr;}}
+.trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; padding: 40px 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: var(--gap-section); max-width: var(--max-w); margin-left: auto; margin-right: auto; }
+.trust-item { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); display: flex; align-items: center; gap: 8px; }
+.trust-check { color: var(--accent); font-size: 14px; }
 
-/* ASSESSMENT */
-.assess{background:var(--bg-2);}
-.feature{border:1px solid var(--line);border-radius:20px;padding:56px 54px;background:linear-gradient(160deg,var(--panel),var(--bg));position:relative;overflow:hidden;}
-.feature::before{content:"";position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(78,164,232,.14),transparent 70%);}
-.feature-in{position:relative;z-index:2;}
-.feature h2{font-size:38px;max-width:22ch;margin-bottom:18px;}
-.feature .lede{font-size:17px;color:var(--ink-soft);max-width:66ch;margin-bottom:42px;}
-.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:42px;}
-.phase{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 20px;transition:border-color .2s;}
-.phase:hover{border-color:var(--accent);}
-.phase .pn{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:14px;}
-.phase b{display:block;font-size:15px;margin-bottom:6px;}
-.phase span{font-size:12.5px;color:var(--muted);line-height:1.45;}
-@media(max-width:860px){.feature{padding:40px 26px;}.phases{grid-template-columns:1fr 1fr;}}
-.walkaway{margin:26px 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(61,217,176,.05);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
-.wa-text{font-size:13.5px;color:var(--ink-soft);max-width:60ch;line-height:1.5;}
-.wa-text b{color:var(--ink);font-weight:600;}
-.wa-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);font-weight:500;letter-spacing:.04em;white-space:nowrap;border:1px solid var(--accent);padding:9px 15px;border-radius:7px;transition:all .2s;text-decoration:none;}
-.wa-link:hover{background:var(--accent);color:var(--bg);}
+.prop { padding: 0 24px var(--gap-section); }
+.prop-header { max-width: 560px; margin-bottom: 48px; }
+.prop-header h2 { font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; margin: 0 0 16px; }
+.prop-header p { color: var(--fg-muted); font-size: 16px; margin: 0; }
+.prop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+@media (max-width: 700px) { .prop-grid { grid-template-columns: 1fr; } }
+.prop-card { background: var(--surface); padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.prop-card h3 { font-family: var(--font-body); font-size: 16px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 10px; }
+.prop-card h3 svg { flex-shrink: 0; color: var(--accent); }
+.prop-card p { color: var(--fg-muted); font-size: 14px; line-height: 1.6; margin: 0; }
 
-/* HOW WE WORK — Map Plan Build Activate */
-.mpba-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
-.mpba-steps::before{content:"";position:absolute;top:72px;left:calc(12.5% + 8px);right:calc(12.5% + 8px);height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:0;}
-@media(max-width:860px){.mpba-steps{grid-template-columns:1fr 1fr;gap:28px 0;}.mpba-steps::before{display:none;}}
-@media(max-width:480px){.mpba-steps{grid-template-columns:1fr;}}
-.mpba-brackets{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px;}
-.mpba-bracket{border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;padding:18px 20px 14px;text-align:center;position:relative;}
-.mpba-bracket::before{content:"";position:absolute;top:0;left:-1px;right:-1px;height:2px;background:var(--line);}
-.mpba-bracket.entry{border-color:rgba(61,217,176,.5);}
-.mpba-bracket.entry::before{background:var(--accent);}
-.mpba-bracket b{display:block;font-size:14.5px;margin-bottom:4px;}
-.mpba-bracket.entry b{color:var(--accent);}
-.mpba-bracket span{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);}
-.mpba-bracket a{color:inherit;text-decoration:none;}
-@media(max-width:860px){.mpba-brackets{grid-template-columns:1fr;gap:12px;}.mpba-bracket{border-top:1px solid;border-radius:14px;}.mpba-bracket.entry{border-top-color:rgba(61,217,176,.5);}.mpba-bracket:not(.entry){border-top-color:var(--line);}}
-.phases.phases-3{grid-template-columns:repeat(3,1fr);}
-@media(max-width:860px){.phases.phases-3{grid-template-columns:1fr;}}
+.arch { padding: 0 24px var(--gap-section); }
+.arch-header { text-align: center; margin-bottom: 48px; }
+.arch-header h2 { font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; margin: 0 0 14px; }
+.arch-header p { color: var(--fg-muted); font-size: 16px; max-width: 540px; margin: 0 auto; }
+.arch-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0; align-items: center; }
+@media (max-width: 800px) { .arch-flow { grid-template-columns: 1fr; gap: 12px; } .arch-arrow { transform: rotate(90deg); } }
+.arch-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; text-align: center; }
+.arch-box-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px; }
+.arch-box-name { font-family: var(--font-body); font-weight: 600; font-size: 15px; }
+.arch-box.gateway { background: var(--accent); color: #fff; border-color: var(--accent); }
+.arch-box.gateway .arch-box-label { color: rgba(255,255,255,0.7); }
+.arch-box.gateway .arch-box-name { color: #fff; }
+.arch-box-detail { font-size: 12px; color: var(--fg-muted); margin-top: 8px; line-height: 1.5; }
+.arch-box.gateway .arch-box-detail { color: rgba(255,255,255,0.75); }
+.arch-arrow { display: flex; align-items: center; justify-content: center; padding: 0 8px; color: var(--border); }
 
-.mpba-step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative;z-index:1;}
-.mpba-icon-wrap{width:144px;height:144px;border-radius:20px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;margin-bottom:22px;position:relative;overflow:hidden;transition:border-color .3s;}
-.mpba-step:hover .mpba-icon-wrap{border-color:var(--accent);}
-.mpba-icon-wrap svg{width:88px;height:88px;}
-.mpba-step-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--accent);margin-bottom:8px;}
-.mpba-step h3{font-size:20px;margin-bottom:10px;}
-.mpba-step p{font-size:13.5px;color:var(--ink-soft);line-height:1.55;max-width:22ch;margin:0 auto;}
+.compliance { padding: 0 24px var(--gap-section); }
+.compliance-inner { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+@media (max-width: 800px) { .compliance-inner { grid-template-columns: 1fr; } }
+.compliance-text { padding: 48px 40px; }
+@media (max-width: 800px) { .compliance-text { padding: 32px 24px; } }
+.compliance-text h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; margin: 0 0 14px; }
+.compliance-text p { color: var(--fg-muted); font-size: 15px; line-height: 1.6; margin: 0 0 24px; }
+.compliance-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { padding: 6px 12px; border-radius: 4px; background: var(--accent-light); color: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.03em; }
+.compliance-audit { background: var(--surface-raised); padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.audit-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border-radius: 6px; font-size: 12px; font-family: var(--font-mono); border: 1px solid var(--border); }
+.audit-pill { padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; flex-shrink: 0; }
+.pill-allow { background: #e3f4ea; color: #17713f; }
+.pill-redact { background: #fcefd5; color: #8f5200; }
+.pill-deny { background: #fce6e5; color: #b42a24; }
+.pill-hold { background: #e5ecff; color: #2f60ce; }
+@media (prefers-color-scheme: dark) {
+  .pill-allow { background: #12301f; color: #5fd394; }
+  .pill-redact { background: #35260c; color: #f2b355; }
+  .pill-deny { background: #3b1715; color: #ff8d86; }
+  .pill-hold { background: #1b2547; color: #8fa8ff; }
+}
+.audit-desc { color: var(--fg-muted); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.audit-time { color: var(--fg-muted); opacity: 0.5; font-size: 11px; flex-shrink: 0; }
 
-.mpba-detail{margin-top:60px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
-.mpba-detail-card{background:var(--bg);padding:32px 30px;}
-.mpba-detail-card .dc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
-.mpba-detail-card .dc-badge{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5px;padding:4px 12px;border-radius:20px;background:rgba(61,217,176,.12);color:var(--accent);white-space:nowrap;}
-.mpba-detail-card h4{font-size:17px;font-weight:600;}
-.mpba-detail-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:12px;}
-.mpba-detail-card ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px;}
-.mpba-detail-card ul li{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;}
-.mpba-detail-card ul li::before{content:"→";color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:11px;flex:0 0 auto;margin-top:2px;}
-@media(max-width:760px){.mpba-detail{grid-template-columns:1fr;}}
+.cta { padding: 0 24px var(--gap-section); text-align: center; }
+.cta-inner { background: var(--nav-bg); border-radius: var(--radius); padding: 64px 40px; color: var(--nav-fg); }
+.cta-inner h2 { font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; margin: 0 0 12px; color: var(--nav-fg); }
+.cta-inner p { color: rgba(255,255,255,0.6); font-size: 16px; max-width: 440px; margin: 0 auto 28px; }
+.cta-inner .btn-primary { background: var(--accent-mid); }
+.cta-inner .btn-primary:hover { background: var(--accent-glow); }
 
-/* Animated SVG icons */
-@keyframes pulse-dot{0%,100%{opacity:1;r:4}50%{opacity:.5;r:6}}
-@keyframes scan-line{0%{transform:translateY(-40px)}100%{transform:translateY(40px)}}
-@keyframes flow-dash{0%{stroke-dashoffset:60}100%{stroke-dashoffset:0}}
-@keyframes spin-gear{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes blink-cursor{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes rise-bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes orbit{0%{transform:rotate(0deg) translateX(28px) rotate(0deg)}100%{transform:rotate(360deg) translateX(28px) rotate(-360deg)}}
-@keyframes wave{0%,100%{d:path("M10 30 Q25 20 40 30 Q55 40 70 30 Q85 20 100 30")}50%{d:path("M10 30 Q25 40 40 30 Q55 20 70 30 Q85 40 100 30")}}
+footer { border-top: 1px solid var(--border); max-width: var(--max-w); margin: 0 auto; padding: 32px 24px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-body); font-weight: 600; font-size: 14px; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: var(--fg-muted); text-decoration: none; font-size: 13px; }
+.footer-links a:hover { color: var(--fg); }
+.footer-copy { width: 100%; font-size: 12px; color: var(--fg-muted); opacity: 0.6; margin-top: 4px; }
 
-/* INDUSTRIES — enhanced */
-.ind-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
-.ind-tab{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.5px;padding:8px 16px;border-radius:30px;border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:all .2s;background:transparent;}
-.ind-tab:hover{border-color:var(--accent);color:var(--accent);}
-.ind-tab.active{background:var(--accent);color:var(--bg);border-color:var(--accent);}
-
-.ind-panel{display:none;}
-.ind-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
-@media(max-width:860px){.ind-panel.active{grid-template-columns:1fr;gap:32px;}}
-
-.ind-panel-left h3{font-size:32px;margin-bottom:16px;}
-.ind-panel-left .ind-intro{font-size:16px;color:var(--ink-soft);line-height:1.65;margin-bottom:28px;}
-.ind-cta-link{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);border:1px solid var(--accent);padding:10px 18px;border-radius:7px;transition:all .2s;}
-.ind-cta-link:hover{background:var(--accent);color:var(--bg);}
-
-.ind-use-cases{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
-.ind-uc{background:var(--bg);padding:18px 22px;display:flex;gap:14px;align-items:flex-start;transition:background .2s;}
-.ind-uc:hover{background:var(--panel);}
-.ind-uc-icon{font-size:18px;flex:0 0 auto;margin-top:1px;}
-.ind-uc-body h4{font-size:15px;font-weight:600;margin-bottom:4px;}
-.ind-uc-body p{font-size:13px;color:var(--muted);line-height:1.5;}
-
-.ind-stat-row{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap;}
-.ind-stat{flex:1;min-width:120px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
-.ind-stat .n{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--accent);line-height:1;margin-bottom:4px;}
-.ind-stat .l{font-size:12px;color:var(--muted);}
-
-/* WHY */
-.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
-.why-item{background:var(--bg);padding:34px 32px;display:flex;gap:18px;}
-.why-item .wn{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);flex:0 0 auto;padding-top:3px;}
-.why-item h3{font-size:18px;margin-bottom:8px;}
-.why-item p{font-size:14px;color:var(--ink-soft);}
-@media(max-width:780px){.why-grid{grid-template-columns:1fr;}}
-
-/* WHAT OTHERS DO vs PLEXA */
-.compare-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
-.compare-table th{padding:16px 22px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.5px;border-bottom:1px solid var(--line);}
-.compare-table th:first-child{background:var(--panel);color:var(--muted);}
-.compare-table th:nth-child(2){background:var(--panel);color:var(--muted);}
-.compare-table th:nth-child(3){background:rgba(61,217,176,.08);color:var(--accent);}
-.compare-table td{padding:14px 22px;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top;}
-.compare-table tr:last-child td{border-bottom:none;}
-.compare-table td:first-child{color:var(--ink-soft);background:var(--bg-2);}
-.compare-table td:nth-child(2){background:var(--bg);color:var(--muted);}
-.compare-table td:nth-child(3){background:rgba(61,217,176,.04);color:var(--ink);}
-.check{color:var(--accent);font-weight:700;}
-.cross{color:var(--muted);}
-
-/* FAQ */
-.faq-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
-.faq-item{background:var(--bg);}
-.faq-item summary{padding:24px 28px;cursor:pointer;font-size:17px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background .2s;}
-.faq-item summary:hover{background:var(--panel);}
-.faq-item summary::-webkit-details-marker{display:none;}
-.faq-item summary::after{content:"+";font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--accent);font-weight:400;flex:0 0 auto;transition:transform .25s;}
-.faq-item[open] summary::after{transform:rotate(45deg);}
-.faq-item[open] summary{background:var(--panel);}
-.faq-body{padding:0 28px 24px;color:var(--ink-soft);font-size:15px;line-height:1.65;}
-.faq-body p{margin-bottom:12px;}
-.faq-body p:last-child{margin-bottom:0;}
-
-/* CONTACT */
-.contact{text-align:center;position:relative;overflow:hidden;}
-.contact::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(61,217,176,.1),transparent 65%);}
-.contact-in{position:relative;z-index:2;}
-.contact h2{font-size:52px;max-width:16ch;margin:0 auto 20px;}
-.contact p{font-size:18px;color:var(--ink-soft);max-width:54ch;margin:0 auto 38px;}
-.contact-secondary{margin-top:24px;font-size:14px;color:var(--muted);}
-.contact-secondary a{color:var(--ink-soft);border-bottom:1px solid rgba(167,180,196,0.3);transition:color .2s,border-color .2s;}
-.contact-secondary a:hover{color:var(--accent);border-color:var(--accent);}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);padding:50px 0;background:var(--bg-2);}
-.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
-.foot-links{display:flex;gap:24px 28px;font-size:14px;color:var(--muted);flex-wrap:wrap;}
-.foot-links a:hover{color:var(--accent);}
-.foot-note{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);max-width:70ch;margin-top:26px;line-height:1.6;}
-
-/* LEDGER BANNER */
-.ledger-banner{background:linear-gradient(135deg,rgba(61,217,176,.1),rgba(78,164,232,.08));border:1px solid rgba(61,217,176,.2);border-radius:14px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:60px;}
-.lb-left{display:flex;align-items:center;gap:14px;}
-.lb-badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--bg);background:var(--accent);padding:4px 10px;border-radius:20px;white-space:nowrap;}
-.lb-text{font-size:14.5px;color:var(--ink-soft);}
-.lb-text b{color:var(--ink);}
-.lb-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);border:1px solid var(--accent);padding:9px 16px;border-radius:7px;white-space:nowrap;transition:all .2s;}
-.lb-link:hover{background:var(--accent);color:var(--bg);}
-.lb-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
-.lb-more{font-size:13px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;}
-.lb-more:hover{color:var(--accent);}
-
-/* GUARDRAILS PAGE */
-.gr-split{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start;}
-.gr-prose p{font-size:16.5px;color:var(--ink-soft);margin-bottom:16px;line-height:1.7;}
-.gr-prose p:last-child{margin-bottom:0;color:var(--ink);}
-.pt-steps.gr-steps{grid-template-columns:repeat(3,1fr);}
-.gr-editions{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.gr-ed{border:1px solid var(--line);border-radius:16px;padding:30px;background:var(--panel);}
-.gr-ed-tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1px;color:var(--accent);margin-bottom:14px;}
-.gr-ed-tag.alt{color:var(--accent-2);}
-.gr-ed h3{font-size:21px;margin-bottom:10px;}
-.gr-ed p{font-size:14.5px;color:var(--ink-soft);}
-.gr-inline{color:var(--accent);border-bottom:1px solid rgba(61,217,176,.4);}
-@media(max-width:900px){.gr-split,.gr-editions{grid-template-columns:1fr;gap:32px;}.pt-steps.gr-steps{grid-template-columns:1fr;}}
-
-/* SECURITY TESTING PAGE */
-.pt-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
-.pt-step{background:var(--bg-2);padding:30px 26px;}
-.pt-n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:14px;}
-.pt-step h3{font-size:19px;margin-bottom:10px;}
-.pt-step p{font-size:14px;color:var(--ink-soft);}
-.pt-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
-.pt-h2{font-size:40px;margin-bottom:18px;}
-.pt-lede{font-size:17px;color:var(--ink-soft);}
-.pt-list{list-style:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);display:flex;flex-direction:column;gap:1px;}
-.pt-list li{background:var(--bg);padding:20px 24px;display:flex;flex-direction:column;gap:3px;border-left:2px solid transparent;transition:all .2s;}
-.pt-list li:hover{background:var(--panel);border-left-color:var(--accent);}
-.pt-list b{font-size:16px;}
-.pt-list span{font-size:14px;color:var(--ink-soft);}
-.pt-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;}
-.pt-chips span{font-family:'JetBrains Mono',monospace;font-size:13px;padding:9px 16px;border:1px solid var(--line);border-radius:30px;background:var(--panel);color:var(--ink);}
-.pt-proof{border:1px solid var(--line);border-radius:16px;padding:28px 30px;background:linear-gradient(135deg,rgba(61,217,176,.07),rgba(78,164,232,.04));max-width:760px;}
-.pt-proof-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
-.pt-proof p{font-size:17px;color:var(--ink-soft);}
-.pt-proof b{color:var(--accent);font-weight:600;}
-@media(max-width:900px){.pt-steps{grid-template-columns:1fr 1fr;}.pt-split{grid-template-columns:1fr;gap:36px;}}
-@media(max-width:560px){.pt-steps{grid-template-columns:1fr;}.pt-h2{font-size:32px;}}
-
-
-/* NAV DROPDOWN: Built by Plexa */
-.nav-drop{position:relative;}
-.nav-drop-btn{background:none;border:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 0;transition:color .2s;}
-.nav-drop-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);}
-.nav-drop:hover .nav-drop-btn,.nav-drop:focus-within .nav-drop-btn{color:var(--accent);}
-.nav-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);min-width:280px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:all .18s;}
-.nav-drop:hover .nav-menu,.nav-drop:focus-within .nav-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
-.nav-menu a{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border-radius:8px;color:var(--ink);}
-.nav-menu a:hover{background:rgba(61,217,176,.08);}
-.nav-menu a b{font-size:14px;font-weight:600;}
-.nav-menu a span{font-size:12.5px;color:var(--muted);font-weight:400;}
-@media(max-width:820px){.nav-drop{display:none;}}
+.modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 24px; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 40px 36px; width: 100%; max-width: 460px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+.modal h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 0 0 4px; }
+.modal .modal-sub { color: var(--fg-muted); font-size: 14px; margin: 0 0 24px; }
+.modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--fg-muted); font-size: 20px; cursor: pointer; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; line-height: 1; }
+.modal-close:hover { background: var(--surface-raised); }
+.form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.form-field label { font-size: 13px; font-weight: 600; }
+.form-field input, .form-field textarea, .form-field select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5; outline: none; transition: border-color 0.15s; }
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--accent); }
+.form-field textarea { resize: vertical; min-height: 72px; }
+.form-submit { width: 100%; padding: 11px; background: var(--accent); color: #fff; border: none; border-radius: 6px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.15s; margin-top: 6px; }
+.form-submit:hover { background: var(--accent-glow); }
+.form-success { text-align: center; padding: 28px 0; }
+.form-success svg { margin-bottom: 14px; }
+.form-success h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.form-success p { color: var(--fg-muted); font-size: 14px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="wrap nav-in">
-    <a href="https://plexasolutions.ie/" class="brand" aria-label="Plexa Solutions">
-      <svg class="brand-logo" viewBox="0 0 290 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="navMark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#3dd9b0"/>
-            <stop offset="100%" stop-color="#4ea4e8"/>
-          </linearGradient>
-          <radialGradient id="navDotA" cx="70%" cy="30%" r="50%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.85)"/>
-            <stop offset="40%" stop-color="rgba(255,255,255,0)"/>
-          </radialGradient>
-          <radialGradient id="navDotB" cx="38%" cy="62%" r="40%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
-            <stop offset="40%" stop-color="rgba(255,255,255,0)"/>
-          </radialGradient>
-        </defs>
-        <g transform="translate(4,12)">
-          <rect width="36" height="36" rx="9" ry="9" fill="url(#navMark)"/>
-          <text x="18" y="26" text-anchor="middle" font-family="Fraunces, 'Times New Roman', serif" font-weight="600" font-size="20" letter-spacing="-0.5" fill="#0b1119">PS</text>
-          <circle cx="29" cy="8.5" r="2" fill="url(#navDotA)"/>
-          <circle cx="6.5" cy="27.5" r="1.5" fill="url(#navDotB)"/>
-        </g>
-        <g transform="translate(52,0)">
-          <text x="0" y="40" font-family="Fraunces, 'Times New Roman', serif" font-weight="600" font-size="26" letter-spacing="-0.6" fill="#eef3f8">Plexa</text>
-          <text x="74" y="40" font-family="Fraunces, 'Times New Roman', serif" font-weight="500" font-size="26" font-style="italic" letter-spacing="-0.5" fill="#3dd9b0">Solutions</text>
-        </g>
-      </svg>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M24 4L6 14v20l18 10 18-10V14L24 4z" fill="var(--shield-fill)" stroke="var(--shield-stroke)" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 24l5 5 11-11" stroke="var(--shield-stroke)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      Plexa Guardrails
     </a>
     <div class="nav-links">
-      <a href="https://plexasolutions.ie/#how">How we work</a>
-      <a href="https://plexasolutions.ie/#services">Services</a>
-      <div class="nav-drop">
-        <button class="nav-drop-btn" type="button" aria-haspopup="true">Built by Plexa</button>
-        <div class="nav-menu">
-          <a href="https://plexasolutions.ie/guardrails.html"><b>Plexa Guardrails</b><span>Governance for AI agents</span></a>
-          <a href="https://ledger.plexasolutions.ie" target="_blank" rel="noopener"><b>Plexa Ledger</b><span>Books, VAT and payroll for Irish companies</span></a>
-        </div>
-      </div>
-      <a href="https://plexasolutions.ie/#industries">Industries</a>
-      <a href="https://plexasolutions.ie/#why">Why Plexa</a>
-      <a href="https://plexasolutions.ie/#faq">FAQ</a>
-      <a href="https://plexasolutions.ie/blog.html">Blog</a>
-      <a href="https://calendly.com/plexasolutions/30min" target="_blank" rel="noopener" class="nav-cta">Book a call</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#" onclick="openDemo();return false" class="nav-cta">Request a demo</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<header class="hero">
-  <div class="grid-bg"></div>
-  <div class="wrap hero-in">
-    <div class="tagline"><span class="dot"></span>PLEXA GUARDRAILS · EARLY ACCESS</div>
-    <h1>Let AI agents act, <span class="serif-em">within your rules.</span></h1>
-    <p>Plexa Guardrails is the control point for your AI agents. Every model and tool call passes through it inside your own cloud, so you can see what your agents do, limit what they can do, and prove it to an auditor.</p>
+<section class="hero">
+  <div class="hero-text">
+    <div class="section-label">AI Agent Governance</div>
+    <h1>Operational control for <em>autonomous AI</em> in the enterprise</h1>
+    <p class="hero-sub">Plexa Guardrails is a policy enforcement layer for AI agents in production. It inspects every model call and tool invocation against your organisation's rules, with a tamper-evident audit trail that satisfies regulated-industry requirements.</p>
     <div class="hero-actions">
-      <a href="mailto:hello@plexasolutions.ie?subject=Plexa%20Guardrails%20demo" class="btn-primary">Request a demo</a>
-      <a href="#how-it-works" class="btn-ghost">See how it works</a>
-    </div>
-    <div class="hero-meta">
-      <div><b>Your rules, per agent</b><span>Policies configured for your business</span></div>
-      <div><b>People stay in charge</b><span>Approval gates for sensitive actions</span></div>
-      <div><b>Evidence, not promises</b><span>Signed records an auditor can verify</span></div>
+      <a href="#" onclick="openDemo();return false" class="btn btn-primary">Request a demo</a>
+      <a href="#architecture" class="btn btn-secondary">Technical overview</a>
     </div>
   </div>
-</header>
-
-<!-- PROBLEM -->
-<section id="why-guardrails" class="assess">
-  <div class="wrap gr-split">
-    <div>
-      <div class="sec-tag">the problem</div>
-      <h2 class="pt-h2">AI agents don't just answer questions. <span class="serif-em">They take actions.</span></h2>
-    </div>
-    <div class="gr-prose">
-      <p>Agents now read documents, query systems, send messages and trigger workflows. That's where the value is, and it's also where the risk is.</p>
-      <p>When something goes wrong, the questions are always the same: what was the agent allowed to do, who approved it, and can you prove it? In regulated industries, "we trust the model" isn't an answer an auditor will accept.</p>
-      <p>Plexa Guardrails gives you a clear answer to all three. For agents using supported model and tool APIs, getting started means pointing them at Guardrails, not rebuilding them.</p>
+  <div class="hero-visual">
+    <div class="hero-visual-bar"><span class="hero-visual-dot"></span><span class="hero-visual-dot"></span><span class="hero-visual-dot"></span><span class="hero-visual-title">policy enforcement</span></div>
+    <div class="hero-visual-body">
+      <div><span class="cm"># Agent request inspected against active policy</span></div>
+      <div><span class="kw">POST</span> /v1/messages</div>
+      <div>&nbsp;</div>
+      <div><span class="kw">model_input</span>  <span class="rs">redact</span>   <span class="st">pii.email</span></div>
+      <div><span class="kw">model_input</span>  <span class="rs">allow</span>   <span class="cm">forwarding to provider</span></div>
+      <div><span class="kw">model_output</span> <span class="rs">allow</span>   <span class="cm">returning to agent</span></div>
+      <div><span class="kw">tool_call</span>    <span class="st">hold</span>    <span class="cm">approval required</span></div>
+      <div>&nbsp;</div>
+      <div><span class="cm"># Append-only, hash-chained audit record</span></div>
+      <div><span class="kw">audit</span> <span class="cm">seq=10847 chain=verified</span></div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-tag">what it does</div>
-      <h2>Control, visibility and proof, in one layer.</h2>
-      <p>Guardrails sits between your agents and the models and tools they use, so every call passes through your rules first.</p>
+<div class="trust">
+  <span class="trust-item"><span class="trust-check">&#10003;</span> Hash-chained audit trail</span>
+  <span class="trust-item"><span class="trust-check">&#10003;</span> Dual-approval policy governance</span>
+  <span class="trust-item"><span class="trust-check">&#10003;</span> Sub-millisecond enforcement</span>
+  <span class="trust-item"><span class="trust-check">&#10003;</span> Customer-hosted deployment</span>
+</div>
+
+<section class="prop" id="capabilities">
+  <div class="prop-header">
+    <div class="section-label">Capabilities</div>
+    <h2>Comprehensive policy enforcement for every agent interaction</h2>
+    <p>Each capability is declaratively configured, version-controlled and audited. No agent code changes required.</p>
+  </div>
+  <div class="prop-grid">
+    <div class="prop-card"><h3><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2L3 6v8l7 4 7-4V6l-7-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Policy engine</h3><p>Declarative rules compiled to OPA for deterministic, auditable enforcement at every stage of the agent interaction: model input, model output, tool calls and data flow.</p></div>
+    <div class="prop-card"><h3><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 9V6a4 4 0 118 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Data classification and redaction</h3><p>Personal data, financial identifiers and custom patterns are detected and redacted before reaching the model. ML and rule-based classifiers, with measured precision and recall.</p></div>
+    <div class="prop-card"><h3><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2v4m0 8v4M2 10h4m8 0h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/></svg> Prompt injection detection</h3><p>Inputs are scored against trained injection models. Attempts above the configured threshold are blocked before the model processes them. Every decision is recorded with its confidence score.</p></div>
+    <div class="prop-card"><h3><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="3" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/></svg> Human-in-the-loop approval</h3><p>Sensitive operations are routed to named approvers with configurable timeouts and escalation. Each approval requires a re-authenticated session with multi-factor authentication.</p></div>
+    <div class="prop-card"><h3><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Tamper-evident audit</h3><p>Append-only, hash-chained event log with continuous integrity verification. Cryptographically signed evidence packs are generated on demand and verifiable offline, independent of the system.</p></div>
+    <div class="prop-card"><h3><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 3h8a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3V6a3 3 0 013-3z" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Dual-control policy governance</h3><p>Policy changes require proposal and independent approval, each with a re-authenticated electronic signature. Every version is immutable, signed and attributable to its author and approver.</p></div>
+  </div>
+</section>
+
+<section class="arch" id="architecture">
+  <div class="arch-header">
+    <div class="section-label">Deployment</div>
+    <h2>A transparent proxy your agents connect through</h2>
+    <p>The gateway speaks the same API as your model provider. Point your agent's base URL at it. No SDK, no code changes, no vendor lock-in.</p>
+  </div>
+  <div class="arch-flow">
+    <div class="arch-box"><div class="arch-box-label">Your agents</div><div class="arch-box-name">AI agents</div><div class="arch-box-detail">Anthropic, OpenAI or<br>MCP tool calls</div></div>
+    <div class="arch-arrow"><svg width="40" height="16" viewBox="0 0 40 16" fill="none"><path d="M0 8h34m0 0l-6-5m6 5l-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="arch-box gateway"><div class="arch-box-label">Plexa</div><div class="arch-box-name">Guardrails Gateway</div><div class="arch-box-detail">Policy check, redact,<br>hold, audit</div></div>
+    <div class="arch-arrow"><svg width="40" height="16" viewBox="0 0 40 16" fill="none"><path d="M0 8h34m0 0l-6-5m6 5l-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="arch-box"><div class="arch-box-label">Providers</div><div class="arch-box-name">Claude, GPT, tools</div><div class="arch-box-detail">Bedrock, Azure,<br>direct API</div></div>
+  </div>
+</section>
+
+<section class="compliance" id="compliance">
+  <div class="compliance-inner">
+    <div class="compliance-text">
+      <div class="section-label">Compliance</div>
+      <h2>Designed for regulated industries</h2>
+      <p>Sector packs align your enforcement policies to the controls required by your regulatory framework. Evidence is generated continuously, cryptographically signed and independently verifiable.</p>
+      <div class="compliance-badges"><span class="badge">EU AI Act</span><span class="badge">DORA</span><span class="badge">21 CFR Part 11</span><span class="badge">OWASP LLM Top 10</span><span class="badge">ISO 42001</span></div>
     </div>
-    <div class="svc-grid">
-      <div class="svc-card"><div class="svc-num">01</div><h3>Policies per agent</h3><p>Decide which models and tools each agent may use, with rate limits and budgets. Unlisted tools stay hidden, and a kill switch stops one agent, one tool or everything within a second.</p></div>
-      <div class="svc-card"><div class="svc-num">02</div><h3>Human approval gates</h3><p>Risky actions are held for a named person to approve, bound to the exact action requested, so high-stakes decisions always have an owner.</p></div>
-      <div class="svc-card"><div class="svc-num">03</div><h3>Agent control centre</h3><p>See every agent action, why it was allowed, who approved it, and what it cost by agent, team and model. Events can also flow to your SIEM.</p></div>
-      <div class="svc-card"><div class="svc-num">04</div><h3>Audit-ready evidence</h3><p>A tamper-evident audit trail, signed evidence packs that auditors can verify offline, and an OSCAL export of your control mapping for compliance tools.</p></div>
-      <div class="svc-card"><div class="svc-num">05</div><h3>Data protection</h3><p>Personal data and secrets are detected and masked before they reach a model, and prompt-injection checks screen prompts and tool results.</p></div>
-      <div class="svc-card"><div class="svc-num">06</div><h3>Works with your agents and providers</h3><p>Supports the OpenAI and Anthropic API formats, providers including Amazon Bedrock and Azure OpenAI, and MCP tools. You keep your own model contracts.</p></div>
+    <div class="compliance-audit">
+      <div class="audit-row"><span class="audit-pill pill-allow">Allow</span><span class="audit-desc">model_input - support-bot</span><span class="audit-time">12:04:31</span></div>
+      <div class="audit-row"><span class="audit-pill pill-redact">Redact</span><span class="audit-desc">model_input - pii.email classified</span><span class="audit-time">12:04:33</span></div>
+      <div class="audit-row"><span class="audit-pill pill-deny">Deny</span><span class="audit-desc">model_input - injection score 0.95</span><span class="audit-time">12:04:35</span></div>
+      <div class="audit-row"><span class="audit-pill pill-hold">Hold</span><span class="audit-desc">tool_call - erp.create_payment EUR 6,200</span><span class="audit-time">12:04:38</span></div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section id="how-it-works" class="assess">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-tag">how it works</div>
-      <h2>Connect. Set the rules. Watch, approve, prove.</h2>
-    </div>
-    <div class="pt-steps gr-steps">
-      <div class="pt-step"><div class="pt-n">01</div><h3>Connect your agents</h3><p>We install Guardrails in your cloud and point your agents' model and tool calls at it, by changing endpoints and credentials.</p></div>
-      <div class="pt-step"><div class="pt-n">02</div><h3>Set your rules</h3><p>Together we turn your policies and approval paths into rules, starting from sector packs and tested against your own recorded traffic before they go live.</p></div>
-      <div class="pt-step"><div class="pt-n">03</div><h3>Watch, approve, prove</h3><p>Your team oversees agents from the console, approves sensitive actions, and exports evidence whenever it's needed.</p></div>
-    </div>
+<section class="cta">
+  <div class="cta-inner">
+    <h2>See it running in your environment</h2>
+    <p>We deploy Plexa Guardrails in your cloud, against your agents, in a guided session. No commitment required.</p>
+    <a href="#" onclick="openDemo();return false" class="btn btn-primary">Request a demo</a>
   </div>
 </section>
 
-<!-- DEPLOYMENT -->
-<section id="deployment">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-tag">where it runs</div>
-      <h2>Your data stays where it belongs.</h2>
-      <p>Two ways to run Guardrails, depending on how strict your requirements are.</p>
+<div class="modal-overlay" id="demoModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDemo()" aria-label="Close">&times;</button>
+    <div id="demoForm">
+      <h2>Request a demo</h2>
+      <p class="modal-sub">We will arrange a guided session with Plexa Guardrails running in your cloud environment.</p>
+      <form onsubmit="submitDemo(event)">
+        <div class="form-field"><label for="demo-name">Name</label><input type="text" id="demo-name" required placeholder="Your name"></div>
+        <div class="form-field"><label for="demo-email">Work email</label><input type="email" id="demo-email" required placeholder="you@company.com"></div>
+        <div class="form-field"><label for="demo-company">Organisation</label><input type="text" id="demo-company" required placeholder="Organisation name"></div>
+        <div class="form-field"><label for="demo-interest">Area of interest</label><select id="demo-interest"><option value="demo">A guided demonstration</option><option value="pilot">A pilot deployment</option><option value="pricing">Commercial terms</option><option value="other">Other enquiry</option></select></div>
+        <div class="form-field"><label for="demo-message">Additional context</label><textarea id="demo-message" placeholder="Your AI agent landscape, compliance requirements, timeline..."></textarea></div>
+        <button type="submit" class="form-submit">Submit request</button>
+      </form>
     </div>
-    <div class="gr-editions">
-      <div class="gr-ed">
-        <div class="gr-ed-tag">IN YOUR CLOUD</div>
-        <h3>Fully in your environment</h3>
-        <p>Guardrails runs entirely inside your own AWS or Azure account. Content goes only to the model providers and tools you configure and approve. Built for the strictest security requirements.</p>
-      </div>
-      <div class="gr-ed">
-        <div class="gr-ed-tag alt">HOSTED CONSOLE</div>
-        <h3>Plexa-hosted console, your content in your installation</h3>
-        <p>Your installation sends only metadata to a console hosted by Plexa, while prompts, data and agent content stay in your own environment. Policy changes are still approved and signed inside your installation.</p>
-      </div>
+    <div id="demoSuccess" class="form-success" style="display:none">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/><path d="M15 24l6 6 12-12" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Request received</h3>
+      <p>Your enquiry has been sent to <strong>guardrails@plexasolutions.ie</strong>.<br>We will respond within one working day.</p>
     </div>
-  </div>
-</section>
-
-<!-- INDUSTRIES + CONSULTING -->
-<section id="who" class="assess">
-  <div class="wrap gr-split">
-    <div>
-      <div class="sec-tag">who it's for</div>
-      <h2 class="pt-h2">Built for regulated industries.</h2>
-      <p class="pt-lede">Designed first for pharma, life sciences and financial services. Regulated customers get a validation package (IQ/OQ), electronic signatures on policy decisions, policy changes that need two people, and an AI system register aligned to the EU AI Act.</p>
-      <div class="pt-chips" style="margin-top:26px;">
-        <span>Pharma &amp; life sciences</span><span>Financial services</span><span>Insurance</span><span>Healthcare &amp; medtech</span>
-      </div>
-    </div>
-    <div class="pt-proof">
-      <div class="pt-proof-label">Built by Plexa</div>
-      <p>Guardrails is designed, built and owned by Plexa Solutions. It can be deployed on its own, or as part of a wider <a href="https://plexasolutions.ie/#how" class="gr-inline">Plexa cloud and AI engagement</a>, with our team handling setup, policies and training.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-tag">questions</div>
-      <h2>Plexa Guardrails, answered.</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item"><summary>Is Plexa Guardrails available now?</summary><div class="faq-body"><p>Guardrails is in early access. We start with a 90-day pilot on one agent use case, with close support from our team, and agree success criteria with you up front. Request a demo and we'll talk you through what a pilot involves.</p></div></details>
-      <details class="faq-item"><summary>Do we have to rebuild our existing agents?</summary><div class="faq-body"><p>No. For agents using supported model and tool APIs, adoption starts with changing endpoints and credentials. Compatibility with your particular frameworks is confirmed during the pilot.</p></div></details>
-      <details class="faq-item"><summary>Where does our data go?</summary><div class="faq-body"><p>Guardrails runs in your own cloud account, and content goes only to the model providers and tools you configure. With the hosted console option, only metadata leaves your installation.</p></div></details>
-      <details class="faq-item"><summary>Do we need a Plexa consulting engagement to use it?</summary><div class="faq-body"><p>No. Guardrails can be deployed on its own, with our team handling setup and training. It also fits naturally into a wider Plexa engagement if you're taking AI into production more broadly.</p></div></details>
-      <details class="faq-item"><summary>How is it priced?</summary><div class="faq-body"><p>We start with a fixed-price pilot, followed by an annual subscription sized to your agents and environments. We add no markup on model tokens, because you keep your own provider contracts.</p></div></details>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="contact">
-  <div class="wrap contact-in">
-    <div class="sec-tag" style="text-align:center;">see it in action</div>
-    <h2>Keep your AI agents within your rules.</h2>
-    <p>A short demo of Plexa Guardrails, and a conversation about the agents you're running or planning. No pressure, no obligation.</p>
-    <a href="mailto:hello@plexasolutions.ie?subject=Plexa%20Guardrails%20demo" class="btn-primary">Request a demo</a>
-    <div class="contact-secondary">
-      Or <a href="https://calendly.com/plexasolutions/30min" target="_blank" rel="noopener">book a call</a> &middot; email <a href="mailto:hello@plexasolutions.ie?subject=Plexa%20Guardrails">hello@plexasolutions.ie</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="foot-in">
-      <div class="brand" aria-label="Plexa Solutions">
-        <svg class="brand-logo" viewBox="0 0 310 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="footMark" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3dd9b0"/>
-              <stop offset="100%" stop-color="#4ea4e8"/>
-            </linearGradient>
-            <radialGradient id="footDotA" cx="70%" cy="30%" r="50%">
-              <stop offset="0%" stop-color="rgba(255,255,255,0.85)"/>
-              <stop offset="40%" stop-color="rgba(255,255,255,0)"/>
-            </radialGradient>
-            <radialGradient id="footDotB" cx="38%" cy="62%" r="40%">
-              <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
-              <stop offset="40%" stop-color="rgba(255,255,255,0)"/>
-            </radialGradient>
-          </defs>
-          <g transform="translate(4,14)">
-            <rect width="40" height="40" rx="10" ry="10" fill="url(#footMark)"/>
-            <text x="20" y="29" text-anchor="middle" font-family="Fraunces, 'Times New Roman', serif" font-weight="600" font-size="22" letter-spacing="-0.5" fill="#0b1119">PS</text>
-            <circle cx="32" cy="10" r="2.2" fill="url(#footDotA)"/>
-            <circle cx="7" cy="30" r="1.6" fill="url(#footDotB)"/>
-          </g>
-          <g transform="translate(56,0)">
-            <text x="0" y="45" font-family="Fraunces, 'Times New Roman', serif" font-weight="600" font-size="29" letter-spacing="-0.6" fill="#eef3f8">Plexa</text>
-            <text x="82" y="45" font-family="Fraunces, 'Times New Roman', serif" font-weight="500" font-size="29" font-style="italic" letter-spacing="-0.5" fill="#3dd9b0">Solutions</text>
-          </g>
-        </svg>
-      </div>
-      <div class="foot-links">
-        <a href="https://plexasolutions.ie/#how">How we work</a>
-        <a href="https://plexasolutions.ie/#services">Services</a>
-        <a href="https://plexasolutions.ie/#industries">Industries</a>
-        <a href="https://plexasolutions.ie/#why">Why Plexa</a>
-        <a href="https://plexasolutions.ie/#faq">FAQ</a>
-        <a href="https://plexasolutions.ie/blog.html">Blog</a>
-        <a href="https://plexasolutions.ie/guardrails.html">Plexa Guardrails</a>
-        <a href="https://plexasolutions.ie/penetration-testing.html">Security testing</a>
-        <a href="https://ledger.plexasolutions.ie" target="_blank" rel="noopener">Plexa Ledger</a>
-        <a href="https://www.linkedin.com/company/plexasolutions/about" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://plexasolutions.ie/privacy.html">Privacy</a>
-        <a href="https://plexasolutions.ie/terms.html">Terms</a>
-        <a href="mailto:hello@plexasolutions.ie">hello@plexasolutions.ie</a>
-      </div>
-    </div>
-    <div class="foot-note">Plexa Solutions Limited · Registered in Ireland · CRO No: 820406 · Registered office: 45 Hawkins Wood Avenue, Greystones, Co. Wicklow, A63 X9C4</div>
-  </div>
-</footer>
-
-<style>
-#plexa-consent{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#0f1722;border-top:1px solid rgba(255,255,255,.12);padding:18px 24px;display:none;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:'Space Grotesk',sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.35);}
-#plexa-consent.show{display:flex;}
-#plexa-consent p{margin:0;font-size:13.5px;color:#a7b4c4;max-width:60ch;line-height:1.5;}
-#plexa-consent a{color:#3dd9b0;text-decoration:none;border-bottom:1px solid rgba(61,217,176,.3);}
-#plexa-consent .btns{display:flex;gap:10px;flex:0 0 auto;}
-#plexa-consent button{font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:600;border-radius:7px;padding:9px 18px;cursor:pointer;border:1px solid transparent;transition:opacity .15s;}
-#plexa-consent button:hover{opacity:0.85;}
-#plexa-consent-accept{background:#3dd9b0;color:#0b1119;}
-#plexa-consent-decline{background:transparent;color:#a7b4c4;border-color:rgba(255,255,255,.18);}
-@media(max-width:680px){#plexa-consent{flex-direction:column;align-items:flex-start;}}
-</style>
-<div id="plexa-consent">
-  <p>We use a small amount of analytics to understand how visitors use this site. No marketing cookies, no ad tracking. See our <a href="/privacy.html">Privacy Policy</a>.</p>
-  <div class="btns">
-    <button id="plexa-consent-decline">Decline</button>
-    <button id="plexa-consent-accept">Accept</button>
   </div>
 </div>
+
 <script>
-(function(){
-  function loadGA(){
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FXG1P7VDTC';
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', 'G-FXG1P7VDTC');
-  }
-  var choice = localStorage.getItem('plexa-consent');
-  if (choice === 'accepted') { loadGA(); }
-  else if (choice !== 'declined') {
-    document.addEventListener('DOMContentLoaded', function(){
-      var el = document.getElementById('plexa-consent');
-      if (el) el.classList.add('show');
-    });
-  }
-  document.addEventListener('DOMContentLoaded', function(){
-    var accept = document.getElementById('plexa-consent-accept');
-    var decline = document.getElementById('plexa-consent-decline');
-    if (accept) accept.addEventListener('click', function(){
-      localStorage.setItem('plexa-consent', 'accepted');
-      document.getElementById('plexa-consent').classList.remove('show');
-      loadGA();
-    });
-    if (decline) decline.addEventListener('click', function(){
-      localStorage.setItem('plexa-consent', 'declined');
-      document.getElementById('plexa-consent').classList.remove('show');
-    });
-  });
-})();
+function openDemo(){document.getElementById('demoModal').classList.add('open');document.body.style.overflow='hidden'}
+function closeDemo(){document.getElementById('demoModal').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('demoModal').addEventListener('click',function(e){if(e.target===this)closeDemo()});
+function submitDemo(e){
+  e.preventDefault();
+  var f=e.target,name=f.querySelector('#demo-name').value,email=f.querySelector('#demo-email').value,
+      company=f.querySelector('#demo-company').value,interest=f.querySelector('#demo-interest').value,
+      message=f.querySelector('#demo-message').value;
+  var subject=encodeURIComponent('Demo request from '+name+' at '+company);
+  var body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nOrganisation: '+company+'\nInterest: '+interest+'\nMessage: '+(message||'(none)')+'\n');
+  var a=document.createElement('a');a.href='mailto:guardrails@plexasolutions.ie?subject='+subject+'&body='+body;
+  a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  document.getElementById('demoForm').style.display='none';
+  document.getElementById('demoSuccess').style.display='block';
+}
 </script>
+
+<footer>
+  <div class="footer-brand">
+    <svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 4L6 14v20l18 10 18-10V14L24 4z" fill="var(--shield-fill)" stroke="var(--shield-stroke)" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 24l5 5 11-11" stroke="var(--shield-stroke)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    Plexa Solutions
+  </div>
+  <div class="footer-links">
+    <a href="https://plexasolutions.ie">plexasolutions.ie</a>
+    <a href="mailto:guardrails@plexasolutions.ie">guardrails@plexasolutions.ie</a>
+  </div>
+  <div class="footer-copy">Plexa Solutions Ltd, Dublin, Ireland.</div>
+</footer>
 
 </body>
 </html>

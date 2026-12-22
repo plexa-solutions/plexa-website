@@ -330,12 +330,14 @@ footer { border-top: 1px solid var(--border); max-width: var(--max-w); margin: 0
     <div id="demoForm">
       <h2>Request a demo</h2>
       <p class="modal-sub">We will arrange a guided session with Plexa Guardrails running in your cloud environment.</p>
-      <form onsubmit="submitDemo(event)">
-        <div class="form-field"><label for="demo-name">Name</label><input type="text" id="demo-name" required placeholder="Your name"></div>
-        <div class="form-field"><label for="demo-email">Work email</label><input type="email" id="demo-email" required placeholder="you@company.com"></div>
-        <div class="form-field"><label for="demo-company">Organisation</label><input type="text" id="demo-company" required placeholder="Organisation name"></div>
-        <div class="form-field"><label for="demo-interest">Area of interest</label><select id="demo-interest"><option value="demo">A guided demonstration</option><option value="pilot">A pilot deployment</option><option value="pricing">Commercial terms</option><option value="other">Other enquiry</option></select></div>
-        <div class="form-field"><label for="demo-message">Additional context</label><textarea id="demo-message" placeholder="Your AI agent landscape, compliance requirements, timeline..."></textarea></div>
+      <form name="guardrails-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitDemo(event)">
+        <input type="hidden" name="form-name" value="guardrails-demo">
+        <p class="form-honey" style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <div class="form-field"><label for="demo-name">Name</label><input type="text" id="demo-name" name="name" required placeholder="Your name"></div>
+        <div class="form-field"><label for="demo-email">Work email</label><input type="email" id="demo-email" name="email" required placeholder="you@company.com"></div>
+        <div class="form-field"><label for="demo-company">Organisation</label><input type="text" id="demo-company" name="company" required placeholder="Organisation name"></div>
+        <div class="form-field"><label for="demo-interest">Area of interest</label><select id="demo-interest" name="interest"><option value="demo">A guided demonstration</option><option value="pilot">A pilot deployment</option><option value="pricing">Commercial terms</option><option value="other">Other enquiry</option></select></div>
+        <div class="form-field"><label for="demo-message">Additional context</label><textarea id="demo-message" name="message" placeholder="Your AI agent landscape, compliance requirements, timeline..."></textarea></div>
         <button type="submit" class="form-submit">Submit request</button>
       </form>
     </div>
@@ -353,15 +355,21 @@ function closeDemo(){document.getElementById('demoModal').classList.remove('open
 document.getElementById('demoModal').addEventListener('click',function(e){if(e.target===this)closeDemo()});
 function submitDemo(e){
   e.preventDefault();
-  var f=e.target,name=f.querySelector('#demo-name').value,email=f.querySelector('#demo-email').value,
-      company=f.querySelector('#demo-company').value,interest=f.querySelector('#demo-interest').value,
-      message=f.querySelector('#demo-message').value;
-  var subject=encodeURIComponent('Demo request from '+name+' at '+company);
-  var body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nOrganisation: '+company+'\nInterest: '+interest+'\nMessage: '+(message||'(none)')+'\n');
-  var a=document.createElement('a');a.href='mailto:guardrails@plexasolutions.ie?subject='+subject+'&body='+body;
-  a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
-  document.getElementById('demoForm').style.display='none';
-  document.getElementById('demoSuccess').style.display='block';
+  var f=e.target,btn=f.querySelector('.form-submit');
+  btn.disabled=true;btn.textContent='Submitting...';
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(new FormData(f)).toString()
+  }).then(function(r){
+    if(!r.ok)throw new Error(r.status);
+    document.getElementById('demoForm').style.display='none';
+    document.getElementById('demoSuccess').style.display='block';
+  }).catch(function(){
+    btn.disabled=false;btn.textContent='Submit request';
+    var d=new FormData(f),subj='Demo request from '+d.get('name')+' at '+d.get('company');
+    window.location.href='mailto:guardrails@plexasolutions.ie?subject='+encodeURIComponent(subj)+
+      '&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nOrganisation: '+d.get('company')+
+      '\nInterest: '+d.get('interest')+'\nMessage: '+(d.get('message')||'(none)'));
+  });
 }
 </script>
 
